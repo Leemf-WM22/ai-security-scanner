@@ -1,0 +1,522 @@
+/* AI Security Scanner Admin Styles */
+
+:root {
+    --primary-color: #2271b1;
+    --danger-color: #dc3232;
+    --warning-color: #f0b849;
+    --success-color: #46b450;
+    --info-color: #72aee6;
+    --critical-color: #8b0000;
+    --high-color: #dc3232;
+    --medium-color: #f0b849;
+    --low-color: #46b450;
+    --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --border-radius: 8px;
+}
+
+.ai-security-scanner-wrap {
+    margin: 20px 20px 20px 0;
+}
+
+.ai-security-scanner-wrap h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: #1d2327;
+}
+
+/* Cards */
+.ai-security-card {
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: var(--border-radius);
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--card-shadow);
+}
+
+.ai-security-card h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+/* Dashboard Layout */
+.ai-security-dashboard {
+    max-width: 1200px;
+}
+
+/* Scan Controls */
+#start-scan-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    padding: 12px 24px;
+    height: auto;
+}
+
+#start-scan-btn .dashicons {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+}
+
+#start-scan-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Progress Bar */
+.scan-progress {
+    margin-top: 20px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 30px;
+    background: #f0f0f1;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--info-color));
+    transition: width 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+}
+
+.progress-message {
+    text-align: center;
+    color: #50575e;
+    font-style: italic;
+}
+
+/* Stats Cards */
+.ai-security-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: var(--border-radius);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon {
+    font-size: 36px;
+}
+
+.stat-content h3 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.stat-content p {
+    margin: 4px 0 0;
+    color: #50575e;
+    font-size: 14px;
+}
+
+.stat-card.critical {
+    border-left: 4px solid var(--critical-color);
+}
+
+.stat-card.high {
+    border-left: 4px solid var(--high-color);
+}
+
+.stat-card.medium {
+    border-left: 4px solid var(--medium-color);
+}
+
+.stat-card.low {
+    border-left: 4px solid var(--low-color);
+}
+
+/* Scan Results */
+#latest-scan-results .no-scans {
+    text-align: center;
+    color: #787c82;
+    padding: 40px 20px;
+    font-style: italic;
+}
+
+.scan-result-summary {
+    padding: 16px;
+    background: #f6f7f7;
+    border-radius: var(--border-radius);
+    margin-bottom: 16px;
+}
+
+.scan-result-summary h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.severity-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-right: 8px;
+}
+
+.severity-badge.critical {
+    background: var(--critical-color);
+    color: white;
+}
+
+.severity-badge.high {
+    background: var(--high-color);
+    color: white;
+}
+
+.severity-badge.medium {
+    background: var(--medium-color);
+    color: #1d2327;
+}
+
+.severity-badge.low {
+    background: var(--low-color);
+    color: white;
+}
+
+.severity-badge.info {
+    background: var(--info-color);
+    color: white;
+}
+
+/* AI Recommendations */
+#ai-recommendations-content {
+    background: #f0f6fc;
+    border-left: 4px solid var(--info-color);
+    padding: 16px;
+    border-radius: 4px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+/* Reports Page */
+.reports-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.reports-header h2 {
+    margin: 0;
+}
+
+#reports-list table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#reports-list table th,
+#reports-list table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #dcdcde;
+}
+
+#reports-list table th {
+    background: #f6f7f7;
+    font-weight: 600;
+}
+
+#reports-list table tr:hover {
+    background: #f6f7f7;
+}
+
+.view-report-btn {
+    cursor: pointer;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.view-report-btn:hover {
+    text-decoration: underline;
+}
+
+/* Modal */
+.ai-security-modal {
+    display: none;
+    position: fixed;
+    z-index: 100000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 30px;
+    border: 1px solid #dcdcde;
+    border-radius: var(--border-radius);
+    width: 90%;
+    max-width: 900px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.close-modal {
+    color: #787c82;
+    float: right;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-modal:hover,
+.close-modal:focus {
+    color: #1d2327;
+}
+
+.modal-actions {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #dcdcde;
+    display: flex;
+    gap: 12px;
+}
+
+/* Vulnerability List */
+.vulnerability-item {
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.vulnerability-item h4 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.vulnerability-item p {
+    margin: 8px 0;
+    color: #50575e;
+}
+
+.vulnerability-item .recommendation {
+    background: #f0f6fc;
+    padding: 12px;
+    border-radius: 4px;
+    margin-top: 12px;
+    border-left: 3px solid var(--info-color);
+}
+
+/* Settings Page */
+.ai-security-settings {
+    max-width: 800px;
+}
+
+.ai-security-settings .form-table th {
+    padding: 20px 10px 20px 0;
+}
+
+.ai-security-settings .form-table td {
+    padding: 20px 10px;
+}
+
+/* Loading Spinner */
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #787c82;
+}
+
+.loading::after {
+    content: "";
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 782px) {
+    .ai-security-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+        padding: 20px;
+    }
+}
+
+/* Notices */
+.ai-security-notice {
+    padding: 12px 16px;
+    border-left: 4px solid;
+    border-radius: 4px;
+    margin: 16px 0;
+}
+
+.ai-security-notice.success {
+    background: #edfaed;
+    border-color: var(--success-color);
+    color: #1e4620;
+}
+
+.ai-security-notice.error {
+    background: #fcf0f1;
+    border-color: var(--danger-color);
+    color: #8b0000;
+}
+
+.ai-security-notice.warning {
+    background: #fcf9e8;
+    border-color: var(--warning-color);
+    color: #614200;
+}
+
+.ai-security-notice.info {
+    background: #f0f6fc;
+    border-color: var(--info-color);
+    color: #0c3c5a;
+}
+
+/* AI Chat Interface */
+.ai-chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 500px;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    background: #f6f7f7;
+}
+
+.ai-chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ai-chat-message {
+    max-width: 80%;
+    display: flex;
+    flex-direction: column;
+}
+
+.ai-chat-message.user {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.ai-chat-message.ai {
+    align-self: flex-start;
+    align-items: flex-start;
+}
+
+.ai-chat-message .message-content {
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+.ai-chat-message.user .message-content {
+    background: var(--primary-color);
+    color: white;
+    border-bottom-right-radius: 2px;
+}
+
+.ai-chat-message.ai .message-content {
+    background: white;
+    color: #1d2327;
+    border: 1px solid #dcdcde;
+    border-bottom-left-radius: 2px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.ai-chat-input-area {
+    padding: 16px;
+    background: white;
+    border-top: 1px solid #dcdcde;
+    display: flex;
+    gap: 10px;
+}
+
+#ai-chat-input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+#ai-chat-send {
+    height: auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#ai-chat-send .dashicons {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+}
+
+/* Typing Indicator */
+.ai-chat-message.typing .message-content {
+    color: #787c82;
+    font-style: italic;
+    background: #f0f0f1;
+}
